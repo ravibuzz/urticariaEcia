@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Alergologia Clínica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+        }
+        .explanation.show {
+            max-height: 1000px; /* Adjust as needed */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800">Quiz de Alergologia Clínica</h1>
+            <p class="text-slate-600 mt-2">Teste seus conhecimentos em Urticária, Angioedema e Anafilaxia.</p>
+        </header>
+
+        <main id="quiz-container" class="space-y-6">
+            <!-- As questões serão injetadas aqui pelo JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        const quizData = [
+            // Bloco 1: Urticária
+            {
+                question: "Uma mulher de 42 anos apresenta-se com pápulas e placas eritematosas e intensamente pruriginosas, de aparecimento diário, há 3 meses. As lesões são migratórias e cada elemento individualmente não persiste por mais de 12 horas. Ela nega qualquer gatilho identificável. A investigação laboratorial revela a presença de autoanticorpos IgG contra a cadeia alfa do receptor de alta afinidade para IgE (FcεRI) nos mastócitos. Qual das seguintes afirmações descreve com maior precisão a sua condição?",
+                options: [
+                    "Trata-se de uma urticária crônica induzida, cujo gatilho específico ainda não foi identificado, sendo a positividade dos autoanticorpos um achado incidental.",
+                    "A paciente apresenta um quadro de urticária aguda recorrente, provavelmente associada a um fator infeccioso subclínico que justifica a autoimunidade.",
+                    "Este é um quadro clássico de urticária crônica espontânea (UCE) de etiologia autoimune, onde os autoanticorpos causam uma degranulação mastocitária independente de alérgeno.",
+                    "A cronicidade do quadro e a presença de autoanticorpos são altamente sugestivas de vasculite urticariforme, sendo mandatória a realização de biópsia cutânea para confirmar a presença de leucocitoclasia."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. A urticária é classificada como espontânea, e não induzida, pela ausência de um gatilho externo específico. A presença dos autoanticorpos não é um achado incidental, mas sim a explicação para o mecanismo da doença em muitos casos de UCE.",
+                    "Incorreto. O quadro é definido como crônico, pois os sintomas persistem por mais de 6 semanas (neste caso, 3 meses). Urticária aguda recorrente implicaria em períodos de remissão completa entre as crises.",
+                    "Correto. A duração dos sintomas (> 6 semanas) define a cronicidade, e a ausência de gatilho a classifica como espontânea. A presença de autoanticorpos contra o receptor de IgE é um dos mecanismos fisiopatológicos da UCE autoimune, ativando diretamente os mastócitos.",
+                    "Incorreto. A principal característica que diferencia UCE de vasculite urticariforme é a duração da lesão individual. Lesões que duram menos de 24 horas, como no caso, são típicas de urticária. Na vasculite, as lesões persistem por >24-48h e podem deixar púrpura residual."
+                ]
+            },
+            {
+                question: "Um menino de 5 anos é levado ao pronto-socorro com uma erupção urticariforme difusa que começou há 24 horas. Ele apresentou febre e odinofagia nos últimos três dias, quadro que já se resolveu. A família nega histórico de alergias e não houve introdução de novos alimentos ou medicamentos, com exceção de paracetamol para a febre. Qual é o gatilho mais provável para sua urticária?",
+                options: [
+                    "Uma reação pseudoalérgica ao paracetamol, que ativou diretamente os mastócitos.",
+                    "Uma alergia alimentar IgE-mediada não diagnosticada, a um componente da dieta habitual.",
+                    "Um fenômeno pós-infeccioso relacionado a uma infecção viral de vias aéreas superiores recente.",
+                    "O início de uma urticária crônica induzida, especificamente a urticária ao frio, desencadeada pela febre."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. Embora qualquer fármaco possa, teoricamente, causar urticária, reações ao paracetamol são muito raras. A associação temporal com o quadro infeccioso é um gatilho muito mais comum e provável.",
+                    "Incorreto. Sem a introdução de um novo alimento e com um gatilho infeccioso claro, uma alergia alimentar torna-se menos provável. Geralmente, reações a alimentos da dieta habitual não surgem de forma súbita.",
+                    "Correto. Infecções virais, especialmente de vias aéreas superiores, são a causa mais comum de urticária aguda em crianças. A urticária frequentemente se manifesta durante ou logo após a resolução do quadro infeccioso.",
+                    "Incorreto. O quadro é agudo (< 6 semanas) e não há elementos que sugiram urticária ao frio, que seria desencadeada pela exposição ao frio e não pela febre em si."
+                ]
+            },
+            {
+                question: "Uma estudante de medicina de 25 anos relata o aparecimento de pápulas lineares, elevadas e pruriginosas nas costas após coçar a pele levemente. As lesões surgem em cerca de 5 minutos e desaparecem em menos de uma hora. Ela nota um fenômeno semelhante nos ombros ao carregar uma mochila pesada. Qual mecanismo explica melhor esta apresentação?",
+                options: [
+                    "Urticária colinérgica, desencadeada pela liberação de acetilcolina em resposta a um estímulo de estresse ou aquecimento.",
+                    "Urticária de pressão tardia, caracterizada por edema profundo e doloroso que surge 4 a 6 horas após um estímulo pressórico sustentado.",
+                    "Dermografismo sintomático, onde forças mecânicas de cisalhamento sobre a pele provocam diretamente a degranulação de mastócitos.",
+                    "Urticária de contato, mediada por IgE, a um componente do tecido de sua roupa ou da alça da mochila."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. A urticária colinérgica se manifesta como múltiplas pápulas pequenas e puntiformes, geralmente associadas ao aumento da temperatura corporal (exercício, banho quente), e não a um estímulo mecânico direto.",
+                    "Incorreto. A urticária de pressão tardia, como o nome indica, tem um início retardado (horas após o estímulo) e as lesões são mais profundas, edematosas e frequentemente dolorosas, não pruriginosas.",
+                    "Correto. Esta é a descrição clássica do dermografismo (literalmente 'escrita na pele'), a forma mais comum de urticária crônica induzida. A fricção ou pressão na pele causa uma resposta urticariforme linear e transitória.",
+                    "Incorreto. A urticária de contato seria uma reação a uma substância específica e não ocorreria em qualquer área submetida à fricção, independentemente do material em contato."
+                ]
+            },
+            {
+                question: "Um paciente de 38 anos está sendo avaliado por uma erupção cutânea recorrente. Qual das seguintes características clínicas sugeriria mais fortemente um diagnóstico de vasculite urticariforme em detrimento de urticária crônica espontânea (UCE)?",
+                options: [
+                    "Presença de angioedema associado, envolvendo lábios e região periorbitária.",
+                    "Lesões intensamente pruriginosas que são evanescentes, com duração inferior a 24 horas.",
+                    "Elementos cutâneos individuais que persistem por 48-72 horas e evoluem com equimose ou púrpura residual.",
+                    "Resposta clínica excelente e completa a doses quadruplicadas de anti-histamínicos H1 de segunda geração."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. O angioedema pode ocorrer em até 40% dos casos de UCE, não sendo um fator distintivo para vasculite.",
+                    "Incorreto. A transitoriedade (< 24h) e o prurido intenso são as marcas registradas da urticária, e não da vasculite.",
+                    "Correto. A principal característica da vasculite urticariforme é o dano vascular, que leva a lesões que duram mais de 24 horas e podem deixar alterações residuais, como púrpura ou equimose, devido ao extravasamento de hemácias.",
+                    "Incorreto. A refratariedade (e não a boa resposta) aos anti-histamínicos é o que levantaria a suspeita de um processo inflamatório mais complexo como a vasculite."
+                ]
+            },
+            {
+                question: "Paciente com urticária crônica espontânea refratária, sem resposta a doses otimizadas de fexofenadina, inicia tratamento com Omalizumabe. Qual é o mecanismo de ação primário deste fármaco no tratamento da sua condição?",
+                options: [
+                    "Atua como antagonista competitivo nos receptores H1 da histamina, presentes nas células endoteliais e nos nervos sensoriais.",
+                    "É um anticorpo monoclonal que se liga à IgE sérica livre, impedindo sua conexão ao receptor FcεRI em mastócitos e basófilos e promovendo a internalização do receptor.",
+                    "Inibe a via da ciclo-oxigenase (COX), diminuindo a produção de prostaglandinas que potencializam a degranulação mastocitária.",
+                    "Bloqueia a ação da bradicinina no seu receptor B2, prevenindo a vasodilatação e o extravasamento de plasma que formam a pápula."
+                ],
+                correctAnswer: 1,
+                explanations: [
+                    "Incorreto. Este é o mecanismo de ação dos anti-histamínicos H1, como a fexofenadina, que o paciente já utilizou sem sucesso.",
+                    "Correto. O Omalizumabe é um anticorpo monoclonal anti-IgE. Ao ligar-se à IgE livre, impede que esta se fixe aos seus receptores de alta afinidade nos mastócitos, diminuindo a ativação celular e, consequentemente, os sintomas da urticária.",
+                    "Incorreto. Este mecanismo está relacionado à ação dos AINEs, que podem, inclusive, agravar a urticária em alguns pacientes.",
+                    "Incorreto. Este mecanismo é de fármacos utilizados no tratamento do angioedema bradicininérgico (ex: Icatibanto), que possui uma fisiopatologia distinta da urticária."
+                ]
+            },
+            // Bloco 2: Angioedema
+            {
+                question: "Um homem de 65 anos, em uso de lisinopril para hipertensão, procura o serviço de emergência com edema significativo de língua e lábios, desenvolvido nas últimas 12 horas. Ele não apresenta urticária ou prurido. Foram administrados difenidramina e metilprednisolona endovenosos, sem qualquer melhora do quadro. Qual mediador é o mais provável responsável por seus sintomas?",
+                options: [
+                    "Histamina, liberada a partir de mastócitos sensibilizados por IgE.",
+                    "Leucotrieno C4, levando à contração de músculo liso e extravasamento de plasma.",
+                    "Bradicinina, devido à inibição de sua degradação pela enzima conversora de angiotensina (ECA).",
+                    "Fator Ativador de Plaquetas (PAF), causando agregação plaquetária e aumento da permeabilidade vascular."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. O angioedema histaminérgico geralmente está associado à urticária e/ou prurido e responderia, ao menos parcialmente, ao tratamento com anti-histamínicos e corticoides.",
+                    "Incorreto. Embora os leucotrienos sejam mediadores inflamatórios importantes na alergia, o principal mediador do angioedema induzido por IECA é a bradicinina.",
+                    "Correto. Os inibidores da ECA (como o lisinopril) bloqueiam a enzima que degrada a bradicinina. O acúmulo de bradicinina leva a um aumento da permeabilidade vascular, resultando em angioedema. A ausência de urticária e a refratariedade ao tratamento padrão para alergia são características marcantes.",
+                    "Incorreto. O PAF é um mediador importante na anafilaxia, mas não é o principal responsável pelo angioedema isolado induzido por IECA."
+                ]
+            },
+            {
+                question: "Uma jovem de 22 anos apresenta história de episódios recorrentes de edema não pruriginoso em mãos e pés, além de dor abdominal intensa e incapacitante desde a adolescência. A mãe relata história familiar semelhante. Atualmente, apresenta edema acentuado na mão direita após um trauma leve. Não há urticária associada. Qual é o diagnóstico mais provável?",
+                options: [
+                    "Urticária crônica espontânea com angioedema associado.",
+                    "Reação alérgica a um alimento não identificado, apresentando-se como angioedema isolado.",
+                    "Angioedema hereditário (AEH) por deficiência do inibidor de C1 esterase.",
+                    "Angioedema adquirido secundário a uma desordem linfoproliferativa subjacente."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. O angioedema na UCE é quase sempre acompanhado por urticária em algum momento, e a dor abdominal intensa e recorrente não é uma característica típica.",
+                    "Incorreto. Reações alérgicas alimentares são agudas e tipicamente associadas a um gatilho identificável. Um padrão tão recorrente desde a adolescência torna esta hipótese improvável.",
+                    "Correto. A tríade de angioedema recorrente sem urticária, dor abdominal (por edema de alças intestinais) e história familiar positiva é a apresentação clássica do Angioedema Hereditário (AEH).",
+                    "Incorreto. O angioedema adquirido geralmente se manifesta mais tarde na vida (após os 40 anos) e não possui o componente familiar hereditário."
+                ]
+            },
+            {
+                question: "Um paciente dá entrada na emergência com quadro de angioedema de início agudo. Qual dos seguintes achados sugeriria mais fortemente um mecanismo histaminérgico em vez de bradicininérgico?",
+                options: [
+                    "O angioedema é marcadamente assimétrico, acometendo apenas a hemiface esquerda.",
+                    "O paciente relata sensação de 'aperto na garganta' e disfonia progressiva.",
+                    "Presença concomitante de placas urticariformes pruriginosas difusas e hipotensão arterial.",
+                    "Um episódio prévio semelhante levou aproximadamente 4 dias para se resolver completamente."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. A assimetria do edema pode ocorrer em ambos os tipos de angioedema e não ajuda na diferenciação do mecanismo subjacente.",
+                    "Incorreto. O acometimento laríngeo é uma emergência médica que pode ocorrer tanto no angioedema histaminérgico quanto no bradicininérgico.",
+                    "Correto. A presença de urticária (lesão mediada por histamina por definição) e/ou outros sinais de ativação mastocitária sistêmica (como prurido, rubor, hipotensão) aponta inequivocamente para um mecanismo histaminérgico.",
+                    "Incorreto. Um tempo de resolução prolongado (2 a 5 dias) é uma característica do angioedema mediado por bradicinina, enquanto o histaminérgico tende a resolver em 24-48 horas."
+                ]
+            },
+            {
+                question: "Um paciente de 58 anos, com diagnóstico conhecido de Angioedema Hereditário (AEH) tipo I, apresenta-se com disfonia crescente, odinofagia e sensação de fechamento da garganta. Qual é o passo imediato mais crítico no seu manejo?",
+                options: [
+                    "Administrar uma dose elevada de um anti-histamínico H1 de segunda geração por via endovenosa.",
+                    "Administrar adrenalina (1:1000) por via intramuscular na face lateral da coxa.",
+                    "Assegurar a via aérea (preparando para manejo definitivo) e administrar terapia específica para AEH, como concentrado de inibidor de C1 ou icatibanto.",
+                    "Administrar um pulso de corticoide endovenoso para reduzir a inflamação laríngea."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. O AEH é mediado por bradicinina, não respondendo a anti-histamínicos.",
+                    "Incorreto. A adrenalina também não é eficaz no angioedema bradicininérgico, pois seu mecanismo de ação visa reverter os efeitos da histamina e outros mediadores mastocitários.",
+                    "Correto. A prioridade absoluta é a via aérea. O tratamento que reverte o processo é a terapia específica para AEH (ex: concentrado de inibidor de C1, icatibanto). Administrá-la rapidamente enquanto se prepara para uma possível intubação é a conduta que salva a vida do paciente.",
+                    "Incorreto. Corticoides não têm papel no tratamento da crise aguda de AEH, pois o mecanismo não é primariamente inflamatório no sentido clássico, mas sim de aumento da permeabilidade vascular pela bradicinina."
+                ]
+            },
+            {
+                question: "Uma mulher de 40 anos apresenta-se com edema crônico e não depressível do lábio superior. O edema é firme, indolor e está presente há meses, com progressão lenta. Ela não possui histórico de alergias ou uso de medicações relevantes. O exame físico geral é normal. Qual dos seguintes é um diagnóstico diferencial chave que mimetiza angioedema neste cenário?",
+                options: [
+                    "Celulite facial.",
+                    "Dermatite de contato aguda por um produto cosmético.",
+                    "Queilite granulomatosa de Miescher.",
+                    "Linfedema secundário a uma cirurgia facial prévia."
+                ],
+                correctAnswer: 2,
+                explanations: [
+                    "Incorreto. A celulite é um processo infeccioso agudo, caracterizado por dor, calor e eritema, diferente de um edema crônico e indolor.",
+                    "Incorreto. A dermatite de contato seria aguda, pruriginosa e frequentemente acompanhada por alterações de superfície da pele, como vesículas ou descamação.",
+                    "Correto. A queilite granulomatosa de Miescher é uma condição inflamatória crônica que causa edema labial persistente e firme, sendo um importante diagnóstico diferencial para angioedema crônico isolado.",
+                    "Incorreto. O linfedema crônico facial geralmente está associado a uma causa secundária, como cirurgia, trauma ou radioterapia, que não foi mencionada na história."
+                ]
+            },
+            // Bloco 3: Anafilaxia
+            {
+                question: "Um homem de 30 anos com alergia conhecida a amendoim ingere acidentalmente um biscoito contaminado. Em 15 minutos, desenvolve eritema difuso, urticária, queixa-se de 'garganta coçando' e apresenta um episódio de vômito. Ao exame, sua pressão arterial é de 115/75 mmHg e a frequência respiratória é de 20 ipm, com ausculta pulmonar limpa. De acordo com os critérios do NIAID, este paciente preenche a definição de anafilaxia?",
+                options: [
+                    "Não, pois sua pressão arterial está normal e não há evidência de broncoespasmo.",
+                    "Sim, pois há envolvimento de dois sistemas (cutâneo-mucoso e gastrointestinal) após exposição a um alérgeno provável.",
+                    "Não, pois sintomas gastrointestinais isolados do acometimento cutâneo não são suficientes para diagnosticar anafilaxia sem colapso cardiovascular.",
+                    "Sim, mas apenas por ele ter uma alergia já conhecida; em um paciente com reação pela primeira vez, seria considerado uma reação alérgica leve."
+                ],
+                correctAnswer: 1,
+                explanations: [
+                    "Incorreto. A anafilaxia pode ser diagnosticada na ausência de hipotensão ou broncoespasmo. O envolvimento multissistêmico é a chave para o diagnóstico.",
+                    "Correto. Um dos critérios diagnósticos do NIAID para anafilaxia é o envolvimento de dois ou mais sistemas (neste caso, pele/mucosa e gastrointestinal) que ocorrem rapidamente após a exposição a um alérgeno provável.",
+                    "Incorreto. A combinação de sintomas cutâneos e gastrointestinais é suficiente para o diagnóstico de anafilaxia, de acordo com as diretrizes atuais.",
+                    "Incorreto. Os critérios diagnósticos para anafilaxia são os mesmos para uma primeira reação ou para reações subsequentes. A história prévia de alergia apenas aumenta a suspeita, mas não define o diagnóstico."
+                ]
+            },
+            {
+                question: "Um homem de 60 anos recebe sua primeira infusão de um anticorpo monoclonal quimérico para tratamento oncológico. Trinta minutos após o início da infusão, ele se torna agudamente sonolento e confuso. Sua pele está ruborizada, mas não há urticária. Sua pressão arterial é de 70/40 mmHg. Qual é a ação imediata mais apropriada?",
+                options: [
+                    "Diminuir a velocidade de infusão e administrar anti-histamínicos IV, pois provavelmente é uma reação infusional leve.",
+                    "Interromper a infusão, posicionar o paciente em decúbito dorsal, e administrar adrenalina intramuscular imediatamente.",
+                    "Continuar a infusão e administrar um bolus de cristaloide IV para corrigir a hipotensão transitória.",
+                    "Coletar um nível de triptase sérica para confirmar anafilaxia antes de administrar qualquer tratamento."
+                ],
+                correctAnswer: 1,
+                explanations: [
+                    "Incorreto. A presença de hipotensão e alteração do estado mental classifica esta reação como grave (anafilaxia), não leve. Atrasar a administração de adrenalina pode ser fatal.",
+                    "Correto. O paciente apresenta hipotensão de início agudo após exposição a um gatilho, o que preenche um dos critérios para anafilaxia, mesmo sem urticária (que pode estar ausente em até 20% dos casos). A adrenalina IM é o tratamento de primeira linha e deve ser administrada sem demora.",
+                    "Incorreto. Continuar a infusão do agente causal agravaria a reação. A infusão deve ser interrompida imediatamente.",
+                    "Incorreto. O tratamento da anafilaxia nunca deve ser adiado para aguardar resultados de exames. O diagnóstico é clínico, e a triptase é um exame confirmatório retrospectivo."
+                ]
+            },
+            {
+                question: "O choque distributivo observado na anafilaxia resulta da liberação maciça de mediadores inflamatórios. Qual das seguintes combinações de efeitos é o principal mecanismo da hipotensão profunda?",
+                options: [
+                    "Broncoconstrição intensa levando à hipóxia e depressão miocárdica secundária.",
+                    "Vasodilatação sistêmica generalizada e aumento da permeabilidade vascular, resultando em um rápido desvio de fluido do espaço intravascular para o intersticial.",
+                    "Efeito cardiotóxico direto da triptase, levando à insuficiência cardíaca aguda e choque cardiogênico.",
+                    "Ativação da cascata de coagulação pelo Fator Ativador de Plaquetas (PAF), levando a choque obstrutivo por microtrombos."
+                ],
+                correctAnswer: 1,
+                explanations: [
+                    "Incorreto. Embora a hipóxia possa contribuir, o mecanismo primário do choque é a falha circulatória distributiva, e não a falha respiratória.",
+                    "Correto. Esta é a fisiopatologia central do choque anafilático. A vasodilatação generalizada diminui a resistência vascular periférica, e o aumento da permeabilidade capilar causa uma rápida perda de volume intravascular para o terceiro espaço, levando a uma hipovolemia relativa e absoluta.",
+                    "Incorreto. Embora mediadores possam ter algum efeito inotrópico negativo, o mecanismo predominante não é cardiogênico, mas sim distributivo.",
+                    "Incorreto. O choque na anafilaxia não é do tipo obstrutivo. O mecanismo principal é a má distribuição do fluxo sanguíneo."
+                ]
+            },
+            {
+                question: "Um paciente é diagnosticado com anafilaxia no pronto-socorro. Adrenalina 0,5 mg IM foi administrada. O paciente foi colocado em oxigênio de alto fluxo e um acesso venoso foi estabelecido. Qual das seguintes opções representa a sequência mais apropriada de intervenções subsequentes, assumindo que o paciente permaneça hipotenso?",
+                options: [
+                    "Corticosteroides primeiro para prevenir a reação bifásica, seguidos por um anti-histamínico H1 para o prurido, e depois um bolus de fluido IV.",
+                    "Um bolus agressivo de fluido IV (ex: 1-2 litros de cristaloide) para tratar a hipovolemia, seguido por anti-histamínicos e corticosteroides como terapia adjuvante.",
+                    "Uma segunda dose de adrenalina imediatamente, independentemente da resposta clínica, seguida por beta-agonistas inalatórios.",
+                    "Anti-histamínicos H1 e H2 para bloquear todos os receptores de histamina, seguidos por corticosteroides, com fluidos administrados apenas se a hipotensão persistir."
+                ],
+                correctAnswer: 1,
+                explanations: [
+                    "Incorreto. Corticoides e anti-histamínicos são terapias de segunda linha e não devem atrasar o manejo da hipotensão, que é a ameaça imediata à vida após a adrenalina.",
+                    "Correto. Após a adrenalina, a correção da hipovolemia relativa causada pelo extravasamento de plasma é a prioridade. A reposição volêmica agressiva com cristaloides é fundamental. Anti-histamínicos e corticoides são adjuvantes e devem ser administrados em seguida.",
+                    "Incorreto. Uma segunda dose de adrenalina é indicada se não houver melhora após 5-15 minutos, mas a reposição volêmica deve ser iniciada concomitantemente em um paciente hipotenso. Não se deve administrar a segunda dose 'independentemente da resposta'.",
+                    "Incorreto. A reposição volêmica é crucial e não deve ser adiada. Os anti-histamínicos e corticoides não revertem a hipotensão aguda."
+                ]
+            },
+            {
+                question: "Uma mulher de 35 anos, com alergia conhecida a camarão, apresenta uma reação anafilática após o jantar. Ela relata ter comido o mesmo prato de camarão no mês passado sem problemas. No entanto, hoje ela também tomou duas taças de vinho e correu uma hora antes do jantar. A presença de álcool e exercício físico neste contexto é melhor descrita como:",
+                options: [
+                    "Os gatilhos primários, indicando que ela desenvolveu novas alergias a álcool e exercício.",
+                    "Cofatores que diminuíram o limiar para a reação alérgica ao camarão, levando à anafilaxia clínica.",
+                    "Inibidores da degranulação de mastócitos, sugerindo que a reação foi provavelmente causada por outro ingrediente na refeição.",
+                    "Eventos independentes que são clinicamente irrelevantes para a fisiopatologia da anafilaxia induzida por camarão."
+                ],
+                correctAnswer: 1,
+                explanations: [
+                    "Incorreto. O camarão continua sendo o gatilho primário (alérgeno). Álcool e exercício raramente são alérgenos verdadeiros, mas sim fatores que podem potencializar outras reações.",
+                    "Correto. O exercício físico, AINEs, álcool e infecções são conhecidos como cofatores. Eles podem diminuir o limiar de reatividade dos mastócitos a um alérgeno, fazendo com que uma exposição que seria tolerada (ou causaria sintomas leves) desencadeie uma reação grave como a anafilaxia.",
+                    "Incorreto. Pelo contrário, estes fatores aumentam a probabilidade de degranulação mastocitária na presença do alérgeno.",
+                    "Incorreto. A associação temporal e o conhecimento de que estes são cofatores clássicos tornam sua presença altamente relevante para explicar por que a reação ocorreu desta vez e não na exposição anterior."
+                ]
+            }
+        ];
+        
+
+        const quizContainer = document.getElementById('quiz-container');
+
+        function buildQuiz() {
+            quizData.forEach((data, index) => {
+                const questionBlock = document.createElement('div');
+                questionBlock.classList.add('bg-white', 'p-6', 'rounded-lg', 'shadow-md');
+                questionBlock.innerHTML = `
+                    <div class="mb-4">
+                        <p class="text-sm font-semibold text-blue-600">Questão ${index + 1} de ${quizData.length}</p>
+                        <p class="text-lg font-medium mt-1">${data.question}</p>
+                    </div>
+                    <div id="options-container-${index}" class="space-y-3">
+                        ${data.options.map((option, optionIndex) => `
+                            <button onclick="selectAnswer(${index}, ${optionIndex})" class="option-btn w-full text-left p-4 bg-gray-100 rounded-md hover:bg-blue-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                                <span class="font-bold mr-2">${String.fromCharCode(65 + optionIndex)}.</span> ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="explanation-container-${index}" class="mt-4 space-y-3">
+                        ${data.explanations.map((explanation, expIndex) => `
+                            <div id="explanation-${index}-${expIndex}" class="explanation p-4 rounded-md border">
+                                <p><span class="font-bold">${String.fromCharCode(65 + expIndex)}:</span> ${explanation}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                quizContainer.appendChild(questionBlock);
+            });
+        }
+
+        function selectAnswer(questionIndex, selectedOptionIndex) {
+            const data = quizData[questionIndex];
+            const optionsContainer = document.getElementById(`options-container-${questionIndex}`);
+            const buttons = optionsContainer.getElementsByTagName('button');
+
+            // Disable all buttons for this question
+            for (let btn of buttons) {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-100');
+            }
+
+            // Show explanations
+            for (let i = 0; i < data.explanations.length; i++) {
+                const explanationDiv = document.getElementById(`explanation-${questionIndex}-${i}`);
+                if (i === data.correctAnswer) {
+                     explanationDiv.classList.add('bg-green-100', 'border-green-400');
+                } else {
+                     explanationDiv.classList.add('bg-red-100', 'border-red-400');
+                }
+                explanationDiv.classList.add('show');
+            }
+            
+            // Highlight answers
+            const selectedButton = buttons[selectedOptionIndex];
+            if (selectedOptionIndex === data.correctAnswer) {
+                selectedButton.classList.remove('bg-gray-100');
+                selectedButton.classList.add('bg-green-500', 'text-white', 'ring-2', 'ring-green-600');
+            } else {
+                selectedButton.classList.remove('bg-gray-100');
+                selectedButton.classList.add('bg-red-500', 'text-white', 'ring-2', 'ring-red-600');
+                
+                // Also highlight the correct one
+                const correctButton = buttons[data.correctAnswer];
+                correctButton.classList.remove('bg-gray-100');
+                correctButton.classList.add('bg-green-500', 'text-white', 'ring-2', 'ring-green-600');
+            }
+        }
+        
+        // Construir o quiz quando a página carregar
+        document.addEventListener('DOMContentLoaded', buildQuiz);
+
+    </script>
+</body>
+</html>
+
